@@ -2,7 +2,7 @@
 
 验收日期：2026-08-03
 
-项目版本：docling-plus 0.1.0（本地候选版）
+项目版本：docling-plus 0.2.0
 
 Docling：2.117.0
 

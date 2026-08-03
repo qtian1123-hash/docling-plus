@@ -3,4 +3,4 @@
 from .converter import convert_document, verify_manifest
 
 __all__ = ["convert_document", "verify_manifest"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
