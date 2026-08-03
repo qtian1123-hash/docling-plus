@@ -41,6 +41,12 @@ def build_parser() -> argparse.ArgumentParser:
     verify = sub.add_parser("verify", help="verify source and artifact hashes from a manifest")
     verify.add_argument("manifest", type=Path)
     verify.add_argument("--skip-source", action="store_true")
+
+    web = sub.add_parser("web", help="start the local drag-and-drop web workspace")
+    web.add_argument("--host", default="127.0.0.1")
+    web.add_argument("--port", type=int, default=8765)
+    web.add_argument("--no-browser", action="store_true")
+    web.add_argument("--max-upload-mb", type=int, default=200)
     return parser
 
 
@@ -82,7 +88,16 @@ def main(argv: list[str] | None = None) -> int:
             result = verify_manifest(args.manifest, check_source=not args.skip_source)
             _print(result)
             return 0 if result["status"] == "pass" else 1
-    except (FileExistsError, FileNotFoundError, ValueError, json.JSONDecodeError) as exc:
+        if args.command == "web":
+            from .webapp import run_web
+
+            return run_web(
+                host=args.host,
+                port=args.port,
+                open_browser=not args.no_browser,
+                max_upload_mb=args.max_upload_mb,
+            )
+    except (FileExistsError, FileNotFoundError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
         print(f"[docling-plus][error] {exc}", file=sys.stderr)
         return 2
     return 2

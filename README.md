@@ -2,7 +2,7 @@
 
 `docling-plus` 是建立在 [Docling](https://github.com/docling-project/docling) 之上的独立增强层。Docling 负责多格式文档解析；本项目解决复杂 Word/PDF 转 Markdown 时最容易丢失的部分：嵌套表、长单元格、原文锚点、质量门和可审计交付包。
 
-当前版本：`0.1.0`（本地候选版）。
+当前版本：`0.2.0`。
 
 ## 为什么不是直接 fork Docling
 
@@ -43,6 +43,32 @@ python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .
 ```
 
 ## 使用
+
+### 本地拖拽工作台
+
+从 GitHub Release 安装 Web 版本：
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install \
+  'docling-plus[web] @ https://github.com/qtian1123-hash/docling-plus/releases/download/v0.2.0/docling_plus-0.2.0-py3-none-any.whl'
+```
+
+开发环境安装 Web 可选依赖：
+
+```bash
+python -m pip install -e '.[web]'
+```
+
+启动工作台：
+
+```bash
+docling-plus web
+```
+
+浏览器会自动打开 `http://127.0.0.1:8765`。文件只进入本机临时目录，停止服务后清理；默认不监听局域网地址。
+
+安全边界和参数详见 [docs/web-workspace.md](docs/web-workspace.md)。
 
 ### 转换完整文档包
 

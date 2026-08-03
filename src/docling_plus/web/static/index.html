@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="docling-plus 本地文档转换工作台">
+    <title>docling-plus 本地工作台</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/app.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="docling-plus 首页">
+          <span class="brand-mark" aria-hidden="true">D+</span>
+          <span>docling-plus</span>
+        </a>
+        <span class="local-badge">仅在本机处理</span>
+      </header>
+
+      <main class="main-layout">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="kicker">文档转换工作台</p>
+          <h1 id="page-title">拖入文件，得到更可靠的 Markdown</h1>
+          <p class="intro-copy">Docling 负责识别，我们负责重建嵌套表、检查文字完整性并打包结果。</p>
+
+          <ol class="process-list" aria-label="处理流程">
+            <li><strong>拖入文件</strong><span>支持 Word、PDF、PPT、Excel 和常见图片</span></li>
+            <li><strong>结构重建</strong><span>长单元格与嵌套表自动切换可读排版</span></li>
+            <li><strong>质量核验</strong><span>输出 QA、表索引和 SHA-256 清单</span></li>
+          </ol>
+
+          <aside class="privacy-note">
+            <strong>隐私边界</strong>
+            <p>文件不会发送到第三方服务。关闭本地服务后，临时转换文件会被清理。</p>
+          </aside>
+        </section>
+
+        <section class="workspace" aria-label="文件转换区">
+          <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-describedby="drop-help">
+            <input id="file-input" type="file" hidden accept=".docx,.pdf,.pptx,.xlsx,.html,.htm,.png,.jpg,.jpeg,.tif,.tiff">
+            <span class="file-glyph" aria-hidden="true">MD</span>
+            <h2>把文件拖到这里</h2>
+            <p>或点击选择本地文件</p>
+            <span id="drop-help" class="drop-help">单个文件，最大 200 MB</span>
+          </div>
+
+          <section id="processing" class="state-panel" hidden aria-live="polite">
+            <div class="processing-line" aria-hidden="true"><span></span></div>
+            <p class="state-label">正在转换</p>
+            <h2 id="processing-name">正在读取文件</h2>
+            <p>正在解析结构、重建表格并执行质量检查。请保持页面打开。</p>
+          </section>
+
+          <section id="error-panel" class="state-panel error-panel" hidden role="alert">
+            <p class="state-label">转换未完成</p>
+            <h2 id="error-title">无法处理这个文件</h2>
+            <p id="error-message"></p>
+            <button id="error-reset" class="button secondary" type="button">重新选择</button>
+          </section>
+
+          <section id="result-panel" class="result-panel" hidden aria-live="polite">
+            <div class="result-heading">
+              <div>
+                <p id="result-status" class="state-label">质量检查通过</p>
+                <h2 id="result-name">转换完成</h2>
+                <p id="result-size" class="result-meta"></p>
+              </div>
+              <button id="new-file" class="button text-button" type="button">转换另一个文件</button>
+            </div>
+
+            <div class="metrics" aria-label="转换指标">
+              <div><span id="metric-tables">0</span><small>表格</small></div>
+              <div><span id="metric-nested">0</span><small>嵌套表</small></div>
+              <div><span id="metric-records">0</span><small>记录式表</small></div>
+              <div><span id="metric-preservation">0%</span><small>文字保全</small></div>
+            </div>
+
+            <div class="download-actions">
+              <a id="download-package" class="button primary" href="#">下载完整转换包</a>
+              <a id="download-markdown" class="button secondary" href="#">下载优化 Markdown</a>
+            </div>
+
+            <details class="details-panel">
+              <summary>查看质量门和其他产物</summary>
+              <div id="gate-list" class="gate-list"></div>
+              <nav class="artifact-links" aria-label="其他下载">
+                <a id="download-qa" href="#">QA 报告</a>
+                <a id="download-json" href="#">Docling JSON</a>
+                <a id="download-index" href="#">表格索引</a>
+                <a id="download-manifest" href="#">哈希清单</a>
+              </nav>
+            </details>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>本地服务地址由启动命令决定</span>
+        <a href="https://github.com/qtian1123-hash/docling-plus" target="_blank" rel="noreferrer">查看源码</a>
+      </footer>
+    </div>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

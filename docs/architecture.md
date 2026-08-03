@@ -3,6 +3,11 @@
 ```text
 DOCX / PDF / PPTX / HTML / image
               │
+      ┌───────┴────────┐
+      │                │
+      CLI        local Web UI
+      │          upload / download
+      └───────┬────────┘
               ▼
         Docling converter
               │
